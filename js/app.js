@@ -12,7 +12,7 @@
      State & Persistence
      ------------------------------------------------------------------------ */
   const defaultState = {
-    userName: '',
+    userName: 'Cami',
     masteredStitches: [],
     amiProgress: {},
     amiNotation: 'es',
