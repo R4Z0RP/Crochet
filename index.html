@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Cuaderno de Crochet — Puntos, Guías y Amigurumis Fáciles</title>
+  <meta name="description" content="Guía interactiva y visual para aprender crochet desde cero: diccionario de puntos paso a paso, abreviaturas español-inglés, decodificador de patrones, contador de vueltas y 6 amigurumis fáciles." />
+
+  <!-- Inline SVG Favicon (ovillo de lana terracota) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23C95D42'/%3E%3Cpath d='M13 24c12-4 28 2 38 14M10 35c14-4 28 4 37 16M22 10c4 14-2 30-10 40M36 8c2 15-4 32-12 45M49 16c-1 14-6 28-14 39' stroke='%23FAF5EE' stroke-width='3' fill='none' stroke-linecap='round' opacity='0.85'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a href="#inicio" class="brand" aria-label="Inicio — Mi Cuaderno de Crochet">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M5 9c5-2 11 1 14 6M4 14c5-1 10 2 13 6M10 3c1 6-2 12-5 16M15 4c0 6-2 12-6 17" />
+          </svg>
+        </span>
+        <span>Cuaderno de Crochet</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#empezar">Empezar</a>
+        <a href="#puntos">Puntos</a>
+        <a href="#patrones">Abreviaturas</a>
+        <a href="#tecnicas">Técnicas y S.O.S.</a>
+        <a href="#amigurumis">Amigurumis</a>
+        <a href="#cuaderno">Mi Cuaderno</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#cuaderno" class="header-progress-btn" id="header-progress-pill" title="Ver tu progreso guardado">
+          <span class="header-progress-btn__dot" aria-hidden="true"></span>
+          <span id="header-progress-text">0/10</span>
+          <span class="hide-xs">puntos</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil">
+    <a href="#empezar">1. Kit para empezar</a>
+    <a href="#puntos">2. Diccionario de puntos</a>
+    <a href="#patrones">3. Abreviaturas y decodificador</a>
+    <a href="#tecnicas">4. Técnicas clave y S.O.S.</a>
+    <a href="#amigurumis">5. Taller de amigurumis fáciles</a>
+    <a href="#cuaderno">6. Mi cuaderno de notas</a>
+  </nav>
+
+  <main id="inicio">
+    <!-- ====================================================================
+         HERO EDITORIAL
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <div class="dedication">
+              <span aria-hidden="true">♥</span>
+              <span id="dedication-greeting">Hecho con amor para ti</span>
+              <button type="button" class="dedication__edit-btn" id="edit-name-btn" title="Personalizar tu nombre">
+                ✎ Personalizar
+              </button>
+            </div>
+
+            <h1 class="hero__title">
+              Tu guía viva de <em>crochet</em> para que nunca se te olvide un punto.
+            </h1>
+
+            <p class="hero__lead">
+              Aquí tienes todo lo que necesitas en un solo lugar: los materiales ideales, cada punto explicado paso a paso con su símbolo, un traductor de abreviaturas, un contador de vueltas y 6 amigurumis fáciles para empezar hoy mismo.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#puntos" class="btn btn--primary">Repasar los puntos básicos</a>
+              <a href="#amigurumis" class="btn btn--secondary">Ver amigurumis fáciles</a>
+            </div>
+
+            <div class="hero__progress-card" aria-label="Resumen de tu progreso">
+              <div class="hero__progress-top">
+                <span class="hero__progress-label">Tu progreso en el cuaderno</span>
+                <span class="hero__progress-meta" id="hero-progress-percent">0% completado</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-bar__fill" id="hero-progress-fill"></div>
+              </div>
+              <div class="hero__stats">
+                <span><strong id="stat-stitches">0 / 10</strong> puntos dominados</span>
+                <span><strong id="stat-rounds">0</strong> vueltas tejidas</span>
+                <span><strong id="stat-amis">0 / 6</strong> amigurumis listos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__media">
+            <div class="hero__frame">
+              <img
+                src="./assets/images/hero-crochet.jpg"
+                alt="Ovillos de algodón en tonos pastel, ganchillos de madera y ergonómico, tijeras vintage, marcadores de puntos y una abejita amigurumi tejida a mano sobre lino crema"
+                width="1280"
+                height="960"
+              />
+            </div>
+            <div class="hero__caption">
+              <div>
+                <strong>Consejo de oro para empezar</strong>
+                No te preocupes si tus primeras vueltas quedan un poco apretadas o flojas: la tensión perfecta llega sola en tu segundo proyecto.
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" id="hero-open-counter">
+                Abrir contador
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Roadmap Strip -->
+        <div class="roadmap-strip">
+          <div class="roadmap-strip__label">Ruta sugerida si estás empezando desde cero</div>
+          <div class="roadmap-steps">
+            <a href="#empezar" class="roadmap-step">
+              <span class="roadmap-step__num">PASO 01</span>
+              <span class="roadmap-step__title">Prepara tu kit</span>
+              <span class="roadmap-step__desc">Elige el hilo y ganchillo correcto sin complicaciones.</span>
+            </a>
+            <a href="#puntos" class="roadmap-step">
+              <span class="roadmap-step__num">PASO 02</span>
+              <span class="roadmap-step__title">Domina 5 puntos</span>
+              <span class="roadmap-step__desc">Cadeneta, anillo mágico, punto bajo, aumento y disminución.</span>
+            </a>
+            <a href="#patrones" class="roadmap-step">
+              <span class="roadmap-step__num">PASO 03</span>
+              <span class="roadmap-step__title">Lee patrones fácil</span>
+              <span class="roadmap-step__desc">Entiende qué significa (2 pb, 1 aum) × 6 en segundos.</span>
+            </a>
+            <a href="#tecnicas" class="roadmap-step">
+              <span class="roadmap-step__num">PASO 04</span>
+              <span class="roadmap-step__title">Trucos de amigurumi</span>
+              <span class="roadmap-step__desc">Espiral, FLO/BLO, cambio de color y soluciones S.O.S.</span>
+            </a>
+            <a href="#amigurumis" class="roadmap-step">
+              <span class="roadmap-step__num">PASO 05</span>
+              <span class="roadmap-step__title">Teje tu primer muñeco</span>
+              <span class="roadmap-step__desc">Sigue el patrón vuelta a vuelta marcando tu avance.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: KIT DE INICIO & EMPAREJADOR
+         ==================================================================== -->
+    <section class="section section--alt" id="empezar">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">01 · Lo esencial antes de tejer</span>
+          <h2>Tu kit de inicio para crochet y amigurumis</h2>
+          <p class="section-subtitle">
+            No necesitas comprar una tienda entera. Con estas 6 herramientas básicas ya puedes tejer casi cualquier proyecto y amigurumi.
+          </p>
+        </div>
+
+        <div class="starter-grid">
+          <article class="tool-card">
+            <div class="tool-card__top">
+              <div class="tool-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M19 5L6 18M19 5c1.2-1.2 1-3-.5-3.2C17.2 1.6 16 2.8 16 4" />
+                  <circle cx="5.5" cy="18.5" r="2" />
+                </svg>
+              </div>
+              <span class="tool-card__badge">Imprescindible</span>
+            </div>
+            <h3>Ganchillo (Aguja de crochet)</h3>
+            <p>Los de aluminio con mango ergonómico de silicona resbalan súper suave y cuidan tu mano. Para empezar, un <strong>3.0 mm o 3.5 mm</strong> es el más versátil.</p>
+            <div class="tool-card__tip"><strong>Tip:</strong> El número en milímetros viene grabado en el mango.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-card__top">
+              <div class="tool-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="M6 10c4-1 9 1 12 5M10 4c1 5-1 11-4 14M16 5c-1 5-3 10-7 14" />
+                </svg>
+              </div>
+              <span class="tool-card__badge">Imprescindible</span>
+            </div>
+            <h3>Hilo de algodón o acrílico</h3>
+            <p>El <strong>algodón 100%</strong> (4 o 6 hebras) es el favorito para amigurumis porque define cada punto y no saca pelusa. Empieza con <strong>colores claros</strong> para ver bien dónde entra el gancho.</p>
+            <div class="tool-card__tip"><strong>Evita al inicio:</strong> Hilo negro o peludito (cuesta ver los puntos).</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-card__top">
+              <div class="tool-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M12 4a4 4 0 0 1 4 4v5a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
+                  <path d="M12 17v3" />
+                </svg>
+              </div>
+              <span class="tool-card__badge">Imprescindible</span>
+            </div>
+            <h3>Marcador de puntos</h3>
+            <p>Tu mejor amigo en amigurumis: se coloca en el <strong>primer punto de cada vuelta</strong> para saber exactamente dónde empieza y termina la ronda.</p>
+            <div class="tool-card__tip"><strong>Plan B casero:</strong> Un ganchito del pelo, un clip o una hebra de otro color.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-card__top">
+              <div class="tool-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M20 4L4 20" />
+                  <ellipse cx="17.5" cy="6.5" rx="1.2" ry="2.2" transform="rotate(45 17.5 6.5)" />
+                </svg>
+              </div>
+              <span class="tool-card__badge">Imprescindible</span>
+            </div>
+            <h3>Aguja lanera y tijeras</h3>
+            <p>Es una aguja de ojo grande y punta redondeada (metal o plástico). Sirve para cerrar tus piezas, coser orejitas/alitas y esconder las hebras finales.</p>
+            <div class="tool-card__tip"><strong>Tip:</strong> Deja siempre 15–20 cm de hilo al cortar una pieza para coser.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-card__top">
+              <div class="tool-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M7 18a4 4 0 0 1-.8-7.9A5.5 5.5 0 0 1 17 8.5a4 4 0 0 1 1 7.9H7Z" />
+                </svg>
+              </div>
+              <span class="tool-card__badge">Para amigurumis</span>
+            </div>
+            <h3>Relleno siliconado (algodón sintético)</h3>
+            <p>Le da esa textura esponjosa y firme a tus muñecos. Se mete de a poquitos con los dedos o ayudándote con la parte trasera del ganchillo.</p>
+            <div class="tool-card__tip"><strong>Tip:</strong> Un cojín económico nuevo también trae excelente relleno.</div>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-card__top">
+              <div class="tool-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <circle cx="9" cy="12" r="3" fill="currentColor" />
+                  <circle cx="17" cy="12" r="3" fill="currentColor" />
+                </svg>
+              </div>
+              <span class="tool-card__badge tool-card__badge--optional">Opcional · Carita</span>
+            </div>
+            <h3>Ojos de seguridad (6–10 mm)</h3>
+            <p>Se colocan con una arandela por dentro <strong>antes de cerrar</strong> la pieza. Si no tienes o es para un bebé, puedes bordar ojitos dormidos con hilo negro.</p>
+            <div class="tool-card__tip"><strong>Recuerda:</strong> ¡Una vez cierra la traba trasera ya no se suelta!</div>
+          </article>
+        </div>
+
+        <!-- Interactive Hook & Yarn Matcher + Grip Guide -->
+        <div class="matcher-layout">
+          <div class="interactive-panel">
+            <div class="interactive-panel__eyebrow">Herramienta interactiva</div>
+            <h3>Emparejador de hilo y ganchillo</h3>
+            <p class="interactive-panel__sub">Elige el grosor de tu hilo y qué vas a tejer para saber al instante qué aguja usar.</p>
+
+            <div class="matcher-controls">
+              <div>
+                <span class="control-label">1. Grosor de tu hilo</span>
+                <div class="pill-group" id="yarn-weight-group" role="group" aria-label="Grosor de hilo">
+                  <button type="button" class="pill-btn" data-yarn="fino">Fino / Bebé</button>
+                  <button type="button" class="pill-btn is-active" data-yarn="algodon">Algodón Amigurumi</button>
+                  <button type="button" class="pill-btn" data-yarn="medio">Lana Media</button>
+                  <button type="button" class="pill-btn" data-yarn="chenille">Terciopelo / Chenille</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="control-label">2. ¿Qué quieres tejer?</span>
+                <div class="pill-group" id="project-type-group" role="group" aria-label="Tipo de proyecto">
+                  <button type="button" class="pill-btn is-active" data-project="amigurumi">Amigurumi (firme y cerrado)</button>
+                  <button type="button" class="pill-btn" data-project="prenda">Bufanda / Manta / Accesorio</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="matcher-result" id="matcher-result" aria-live="polite">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="interactive-panel">
+            <div class="interactive-panel__eyebrow">Postura y comodidad</div>
+            <h3>¿Cómo agarrar el ganchillo?</h3>
+            <p class="interactive-panel__sub">No hay una forma única "correcta": prueba las dos y quédate con la que no te canse la muñeca.</p>
+
+            <div class="pill-group" id="grip-toggle-group" role="group" aria-label="Tipo de agarre">
+              <button type="button" class="pill-btn is-active" data-grip="lapiz">Tipo lápiz</button>
+              <button type="button" class="pill-btn" data-grip="cuchillo">Tipo cuchillo</button>
+            </div>
+
+            <div class="grip-visual" id="grip-visual" aria-live="polite">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: DICCIONARIO INTERACTIVO DE PUNTOS
+         ==================================================================== -->
+    <section class="section" id="puntos">
+      <div class="container">
+        <div class="section-header section-header--row">
+          <div>
+            <span class="section-eyebrow">02 · Diccionario visual paso a paso</span>
+            <h2>Todos los puntos básicos de crochet</h2>
+            <p class="section-subtitle">
+              Abre cualquier punto para ver su paso a paso animado, su símbolo internacional y su truco anti-olvido. Marca <strong>“Ya lo domino”</strong> a medida que practiques.
+            </p>
+          </div>
+          <div class="pill-group" id="stitch-filter-group" role="group" aria-label="Filtrar puntos">
+            <button type="button" class="pill-btn is-active" data-filter="all">Todos (10)</button>
+            <button type="button" class="pill-btn" data-filter="inicio">Inicio</button>
+            <button type="button" class="pill-btn" data-filter="amigurumi">Clave Amigurumi</button>
+            <button type="button" class="pill-btn" data-filter="altura">Alturas</button>
+            <button type="button" class="pill-btn" data-filter="pending">Por practicar</button>
+          </div>
+        </div>
+
+        <div class="stitches-grid" id="stitches-grid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+
+        <!-- Visual Stitch Height Comparison -->
+        <div class="height-compare">
+          <div class="interactive-panel__eyebrow">Referencia visual rápida</div>
+          <h3>Escalera de alturas y cadenas de subida</h3>
+          <p class="section-subtitle" style="margin-top: 0.35rem; font-size: 0.92rem;">
+            Cuando tejes en filas rectas, al llegar al final haces <strong>cadenas de subida</strong> para alcanzar la altura del punto siguiente. Haz clic en cualquiera para ver sus pasos.
+          </p>
+          <div class="height-bars" id="height-bars">
+            <!-- Populated by js/app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: ABREVIATURAS, DECODIFICADOR Y CÍRCULO MÁGICO
+         ==================================================================== -->
+    <section class="section section--alt" id="patrones">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">03 · Entiende cualquier patrón en segundos</span>
+          <h2>Traductor de abreviaturas y lectura de patrones</h2>
+          <p class="section-subtitle">
+            Al principio los patrones parecen código secreto. Usa estas herramientas cada vez que veas una sigla o una vuelta que no entiendas.
+          </p>
+        </div>
+
+        <div class="decoder-grid">
+          <!-- Interactive Pattern Line Decoder -->
+          <div class="interactive-panel">
+            <div class="interactive-panel__eyebrow">Decodificador interactivo</div>
+            <h3>¿Qué significa esta línea del patrón?</h3>
+            <p class="interactive-panel__sub">Escribe una vuelta (en español o inglés) o elige un ejemplo y te la traduzco punto por punto.</p>
+
+            <div class="decoder-input-row">
+              <input
+                type="text"
+                id="decoder-input"
+                class="text-input mono"
+                value="(2 pb, 1 aum) x 6"
+                placeholder="Ej: (2 pb, 1 aum) x 6"
+                aria-label="Línea de patrón a decodificar"
+              />
+              <button type="button" class="btn btn--primary btn--sm" id="decoder-btn">Traducir</button>
+            </div>
+
+            <div class="decoder-presets" id="decoder-presets">
+              <button type="button" class="preset-chip is-active" data-line="AM de 6 pb">AM de 6 pb</button>
+              <button type="button" class="preset-chip" data-line="6 aum">6 aum</button>
+              <button type="button" class="preset-chip" data-line="(1 pb, 1 aum) x 6">(1 pb, 1 aum) x 6</button>
+              <button type="button" class="preset-chip" data-line="(2 pb, 1 aum) x 6">(2 pb, 1 aum) x 6</button>
+              <button type="button" class="preset-chip" data-line="(3 pb, 1 dism) x 6">(3 pb, 1 dism) x 6</button>
+              <button type="button" class="preset-chip" data-line="(2 sc, 1 inc) x 6">(2 sc, 1 inc) x 6</button>
+            </div>
+
+            <div class="decoder-output" id="decoder-output" aria-live="polite">
+              <!-- Populated by js/app.js -->
+            </div>
+          </div>
+
+          <!-- Magic Circle Formula Explorer -->
+          <div class="interactive-panel">
+            <div class="interactive-panel__eyebrow">La fórmula mágica de los amigurumis</div>
+            <h3>Regla del círculo perfecto (+6 por vuelta)</h3>
+            <p class="interactive-panel__sub">Casi toda cabeza, esfera o base nace de aumentar exactamente 6 puntos por vuelta. Mueve el deslizador para ver el patrón.</p>
+
+            <label for="circle-round-slider" class="control-label">
+              Vuelta seleccionada: <span class="mono" id="circle-round-label" style="color: var(--accent-terracotta);">Vuelta 4 · 24 puntos</span>
+            </label>
+            <input type="range" id="circle-round-slider" class="range-slider" min="1" max="10" value="4" />
+
+            <div class="circle-calc">
+              <div class="circle-svg-wrap" id="circle-svg-wrap" aria-hidden="true">
+                <!-- Dynamic concentric ring SVG -->
+              </div>
+              <div>
+                <div class="circle-formula-box">
+                  <div class="circle-formula-box__code" id="circle-formula-code">(2 pb, 1 aum) × 6 (24)</div>
+                  <div class="circle-formula-box__explain" id="circle-formula-explain"></div>
+                </div>
+                <p style="font-size: 0.81rem; color: var(--ink-muted); margin-top: 0.7rem;">
+                  <strong>Truco anti-hexágono:</strong> En vueltas pares (como 2 pb, 1 aum), puedes tejer <em>1 pb, 1 aum, (2 pb, 1 aum) × 5, 1 pb</em> para que el círculo quede súper redondito.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Searchable Abbreviation Dictionary -->
+        <div class="abbr-card">
+          <div class="abbr-toolbar">
+            <div>
+              <h3 style="font-size: 1.3rem;">Chuleta completa de abreviaturas (ES · US · UK)</h3>
+              <p style="font-size: 0.88rem; color: var(--ink-muted); margin-top: 0.2rem;">Busca cualquier abreviatura que veas en videos de YouTube, Instagram o Pinterest.</p>
+            </div>
+            <input
+              type="search"
+              id="abbr-search-input"
+              class="text-input abbr-search"
+              placeholder="Buscar: pb, sc, BLO, dism, vareta..."
+              aria-label="Buscar abreviatura de crochet"
+            />
+          </div>
+
+          <div class="table-scroll">
+            <table class="abbr-table">
+              <thead>
+                <tr>
+                  <th>Español</th>
+                  <th>Otros nombres (Latam)</th>
+                  <th>Inglés (US)</th>
+                  <th>Inglés (UK)</th>
+                  <th>Qué significa</th>
+                </tr>
+              </thead>
+              <tbody id="abbr-table-body">
+                <!-- Populated by js/app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="uk-note">
+            <strong>¡Ojo con inglés US vs UK!</strong> En los patrones de internet, el 90% usa terminología <strong>US (americana)</strong> donde <span class="mono">sc = punto bajo</span> y <span class="mono">dc = punto alto</span>. En <strong>UK (británica)</strong> no existe "sc": allí llaman <span class="mono">dc</span> al punto bajo. Si ves la sigla <span class="mono">sc</span> en un patrón, ¡confirmado que es US!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: TÉCNICAS CLAVE & S.O.S. ERRORES COMUNES
+         ==================================================================== -->
+    <section class="section" id="tecnicas">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">04 · Secretos para acabados bonitos</span>
+          <h2>Técnicas clave y rescate S.O.S.</h2>
+          <p class="section-subtitle">
+            Los pequeños detalles que hacen que tus tejidos y amigurumis se vean prolijos, más las soluciones rápidas cuando algo no cuadra.
+          </p>
+        </div>
+
+        <div class="tab-switch" role="tablist" aria-label="Técnicas o soluciones S.O.S.">
+          <button type="button" class="tab-switch__btn is-active" id="tab-techniques" role="tab" aria-selected="true" aria-controls="panel-techniques">
+            Técnicas esenciales (6)
+          </button>
+          <button type="button" class="tab-switch__btn" id="tab-sos" role="tab" aria-selected="false" aria-controls="panel-sos">
+            S.O.S. ¿Qué salió mal? (6)
+          </button>
+        </div>
+
+        <div id="panel-techniques" role="tabpanel" aria-labelledby="tab-techniques">
+          <div class="techniques-grid" id="techniques-grid">
+            <!-- Populated by js/app.js -->
+          </div>
+        </div>
+
+        <div id="panel-sos" role="tabpanel" aria-labelledby="tab-sos" hidden>
+          <div class="sos-grid" id="sos-grid">
+            <!-- Populated by js/app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: TALLER DE AMIGURUMIS FÁCILES
+         ==================================================================== -->
+    <section class="section section--alt" id="amigurumis">
+      <div class="container">
+        <div class="section-header section-header--row">
+          <div>
+            <span class="section-eyebrow">05 · Aprende tejiendo proyectos reales</span>
+            <h2>Taller de amigurumis fáciles paso a paso</h2>
+            <p class="section-subtitle">
+              Seis patrones probados y pensados en orden de aprendizaje: desde tu primera esfera en 35 minutos hasta un cactus en maceta. Haz clic en cualquiera para abrir su guía interactiva vuelta a vuelta.
+            </p>
+          </div>
+          <div class="pill-group" id="ami-filter-group" role="group" aria-label="Filtrar amigurumis por nivel">
+            <button type="button" class="pill-btn is-active" data-level="all">Todos (6)</button>
+            <button type="button" class="pill-btn" data-level="1">Nivel 1 · Inicial</button>
+            <button type="button" class="pill-btn" data-level="2">Nivel 2 · Fácil</button>
+            <button type="button" class="pill-btn" data-level="3">Nivel 3 · Detalles</button>
+          </div>
+        </div>
+
+        <div class="amigurumi-grid" id="amigurumi-grid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7: MI CUADERNO PERSONAL
+         ==================================================================== -->
+    <section class="section" id="cuaderno">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">06 · Tu espacio personal guardado automáticamente</span>
+          <h2>Mi cuaderno de notas y progreso</h2>
+          <p class="section-subtitle">
+            Anota qué ganchillo estás usando, el color de tu lana o en qué vuelta quedaste. Todo se guarda en este dispositivo automáticamente.
+          </p>
+        </div>
+
+        <div class="notebook-grid">
+          <div class="notebook-paper">
+            <div class="notebook-paper__head">
+              <h3>Mis apuntes de tejido</h3>
+              <span class="save-status" id="notes-save-status">Guardado automáticamente</span>
+            </div>
+            <textarea
+              id="personal-notes"
+              class="notebook-textarea"
+              placeholder="Ejemplo:&#10;• Mi abejita Miel: usando algodón amarillo y gancho 3.0 mm&#10;• Recordar: el cambio de color se hace en la última lazada del punto anterior&#10;• Próximo proyecto: la ballenita azul para llavero..."
+              aria-label="Mis apuntes de crochet"
+            ></textarea>
+          </div>
+
+          <div class="summary-card">
+            <h3>Resumen de tu camino</h3>
+            <div class="summary-stat-list">
+              <div class="summary-stat">
+                <span>Puntos básicos dominados</span>
+                <strong id="summary-stitches">0 / 10</strong>
+              </div>
+              <div class="summary-stat">
+                <span>Vueltas de amigurumi marcadas</span>
+                <strong id="summary-rounds">0</strong>
+              </div>
+              <div class="summary-stat">
+                <span>Amigurumis completados</span>
+                <strong id="summary-amis">0 / 6</strong>
+              </div>
+              <div class="summary-stat">
+                <span>Vuelta actual en el contador</span>
+                <strong id="summary-counter">V1 · 0 pts</strong>
+              </div>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--ink-muted);">
+              Tu progreso y tus notas viven guardados de forma privada en tu navegador (<span class="mono">localStorage</span>).
+            </p>
+            <button type="button" class="btn btn--secondary btn--sm" id="reset-progress-btn" style="align-self: flex-start;">
+              Reiniciar progreso
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <div class="site-footer__love" id="footer-dedication">Hecho con cariño punto a punto ♥</div>
+        <p class="site-footer__note">Guía interactiva de crochet y amigurumis · Funciona 100% gratis en GitHub Pages.</p>
+      </div>
+      <a href="#inicio" class="btn btn--secondary btn--sm">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODAL 1: STITCH STEP-BY-STEP WALKTHROUGH
+       ====================================================================== -->
+  <div class="modal-backdrop" id="stitch-modal" role="dialog" aria-modal="true" aria-labelledby="stitch-modal-title">
+    <div class="modal-dialog modal-dialog--narrow">
+      <div class="modal-header">
+        <div>
+          <span class="stitch-card__cat" id="stitch-modal-cat">Punto básico</span>
+          <h3 id="stitch-modal-title" style="font-size: 1.4rem;">Punto Bajo</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="stitch-modal" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div class="modal-body" id="stitch-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: AMIGURUMI INTERACTIVE PATTERN STUDIO
+       ====================================================================== -->
+  <div class="modal-backdrop" id="ami-modal" role="dialog" aria-modal="true" aria-labelledby="ami-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="stitch-card__cat" id="ami-modal-level">Nivel 1</span>
+          <h3 id="ami-modal-title" style="font-size: 1.45rem;">Abejita Miel</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="ami-modal" aria-label="Cerrar patrón">✕</button>
+      </div>
+      <div class="modal-body" id="ami-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: PERSONALIZE NAME
+       ====================================================================== -->
+  <div class="modal-backdrop" id="name-modal" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
+    <div class="modal-dialog modal-dialog--narrow">
+      <div class="modal-header">
+        <h3 id="name-modal-title" style="font-size: 1.3rem;">Personaliza tu cuaderno</h3>
+        <button type="button" class="modal-close" data-close-modal="name-modal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.94rem; color: var(--ink-secondary);">
+          Escribe tu nombre o apodo bonito para que el cuaderno te salude cada vez que vengas a tejer.
+        </p>
+        <input type="text" id="name-input" class="text-input" placeholder="Ej: Sofi, Cami, Mi Amor..." maxlength="36" />
+        <div style="display: flex; gap: 0.7rem; justify-content: flex-end;">
+          <button type="button" class="btn btn--ghost btn--sm" id="clear-name-btn">Quitar nombre</button>
+          <button type="button" class="btn btn--primary btn--sm" id="save-name-btn">Guardar saludo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING PERSISTENT STITCH & ROW COUNTER DOCK
+       ====================================================================== -->
+  <aside class="counter-dock" aria-label="Contador de vueltas y puntos">
+    <div class="counter-panel" id="counter-panel">
+      <div class="counter-panel__head">
+        <div>
+          <div style="font-weight: 700; font-size: 0.95rem;">Contador de tejido</div>
+          <div class="counter-panel__project" id="counter-project-name">Práctica libre</div>
+        </div>
+        <button type="button" class="modal-close" id="counter-close-btn" style="width: 30px; height: 30px; font-size: 0.85rem;" aria-label="Minimizar contador">✕</button>
+      </div>
+
+      <div class="counter-readout">
+        <div class="counter-box">
+          <div class="counter-box__label">Vuelta</div>
+          <div class="counter-box__num" id="counter-round-val">1</div>
+          <div class="counter-box__controls">
+            <button type="button" class="counter-mini-btn" id="round-dec-btn" aria-label="Restar vuelta">−</button>
+            <button type="button" class="counter-mini-btn" id="round-inc-btn" aria-label="Sumar vuelta">+</button>
+          </div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-box__label">Puntos</div>
+          <div class="counter-box__num" id="counter-stitch-val">0</div>
+          <div class="counter-box__controls">
+            <button type="button" class="counter-mini-btn" id="stitch-dec-btn" aria-label="Restar punto">−</button>
+            <button type="button" class="counter-mini-btn" id="stitch-reset-btn" aria-label="Reiniciar puntos a cero">0</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="counter-big-tap" id="stitch-big-inc-btn">
+        + 1 Punto
+      </button>
+
+      <div class="counter-goal-row">
+        <label for="counter-goal-input">Meta de esta vuelta (opcional):</label>
+        <input type="number" id="counter-goal-input" class="counter-goal-input" min="0" max="500" placeholder="Ej: 24" />
+      </div>
+
+      <div class="progress-bar" id="counter-goal-bar-wrap" style="display: none;">
+        <div class="progress-bar__fill" id="counter-goal-bar"></div>
+      </div>
+
+      <div class="counter-alert" id="counter-alert">
+        ¡Vuelta completada! Cambia el marcador y pasa a la siguiente vuelta ✨
+      </div>
+
+      <div class="counter-footer-actions">
+        <button type="button" class="btn btn--sage btn--sm" id="next-round-btn" style="flex: 1;">Siguiente vuelta →</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="reset-all-counter-btn">Reiniciar</button>
+      </div>
+    </div>
+
+    <button type="button" class="counter-fab" id="counter-fab" aria-expanded="false" aria-controls="counter-panel">
+      <span>Contador</span>
+      <span class="counter-fab__counts" id="counter-fab-badge">V1 · 0 pts</span>
+    </button>
+  </aside>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
